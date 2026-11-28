@@ -81,6 +81,12 @@ public sealed class WallpaperTray : IDisposable
         // The one thing a left click can mean here. There is no main window to open, and a tray
         // icon that does nothing at all when clicked reads as a hung one.
         _tray.Clicked += (_, _) => SetRunning(!IsRunning?.Invoke() ?? true);
+
+        // Registered with the application, not just created. Up to Avalonia 12.1 a TrayIcon
+        // built in code put itself in the notification area on IsVisible alone; from 12.2 one
+        // the application does not know about never gets a real icon behind it — no error, the
+        // app runs, and the tray is simply empty, which leaves nothing to turn it off with.
+        TrayIcon.SetIcons(Avalonia.Application.Current!, [_tray]);
     }
 
     /// <summary>Whether the desktop is currently following Greenlight.</summary>
